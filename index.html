@@ -66,15 +66,484 @@ h2.t{font-size:1.7rem;color:var(--pu)}
 .give .arm span{animation:toU 1.2s forwards}
 @keyframes toU{to{transform:translate(-60px,140px) scale(4);opacity:0}}
 /* envelope */
-.ev{position:relative;width:270px;height:176px;perspective:900px;margin:40px 0 20px;animation:fl 5s ease-in-out infinite}
-.ev>*{position:absolute}
-.eb{inset:0;background:#8cc9ee;border-radius:8px;z-index:1;box-shadow:0 18px 24px rgba(60,100,160,.3)}
-.pp{left:6%;width:88%;top:8%;height:84%;background:#fffbf0;z-index:2;border-radius:6px;transition:transform 1s 1s}
-.ef{inset:0;background:#a8def7;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:3}
-.fp{left:0;right:0;top:0;height:60%;background:#7fbfe8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:4}
-.sl{left:50%;top:56%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--pk);color:#fff;font-size:24px;line-height:44px;z-index:5;box-shadow:0 4px 0 #c13774;transition:.5s}
-.lb{bottom:10px;left:0;right:0;z-index:5;font:700 .85rem Fredoka;color:var(--pu)}
-.open .fp{transform:rotateX(180deg);z-index:1}.open .sl{opacity:0;transform:scale(2)}.open .pp{transform:translateY(-62%)}
+/* 3D POSTAL CHARACTER */
+#post {
+  perspective: 1100px;
+}
+
+.cour {
+  --skin: #ffd0a6;
+  --blue: #72c7e8;
+  --dark-blue: #27617f;
+  --yellow: #ffca55;
+  --brown: #75452d;
+
+  position: relative;
+  width: 210px;
+  height: 310px;
+  margin: 12px auto 15px;
+  transform-style: preserve-3d;
+  animation: postalWalk 1.2s ease-out both,
+             postalIdle 3s 1.2s ease-in-out infinite;
+}
+
+/* BODY DEPTH */
+.cour * {
+  position: absolute;
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+}
+
+/* HEAD */
+.cour .head {
+  width: 112px;
+  height: 112px;
+  top: 53px;
+  left: 49px;
+  border-radius: 43% 43% 46% 46%;
+  background: linear-gradient(
+    135deg,
+    #fff0d1 0%,
+    var(--skin) 55%,
+    #d99170 100%
+  );
+  box-shadow:
+    inset -12px -9px 15px #b96e4c55,
+    inset 7px 7px 13px #fff8e7,
+    0 8px 12px #0003;
+  z-index: 5;
+}
+
+/* HAIR */
+.cour .hair {
+  width: 112px;
+  height: 65px;
+  left: 49px;
+  top: 43px;
+  border-radius: 48% 48% 15% 15%;
+  background: linear-gradient(
+    120deg,
+    #75452d,
+    #3f251d 75%
+  );
+  box-shadow: inset -9px -5px 12px #24130e;
+  z-index: 6;
+}
+
+.cour .hair::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 48px;
+  right: 0;
+  top: 40px;
+  background: #4b2c20;
+  border-radius: 0 0 18px 18px;
+}
+
+/* EARS */
+.cour .ear {
+  width: 27px;
+  height: 34px;
+  top: 91px;
+  background: linear-gradient(135deg, #ffe1bd, #ed9e7d);
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.cour .ear.left { left: 39px; }
+.cour .ear.right { right: 39px; }
+
+/* EYES */
+.cour .eye {
+  top: 93px;
+  width: 13px;
+  height: 25px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, #153d59, #087a9b);
+  z-index: 8;
+  box-shadow: inset 3px 2px 3px #ffffff66;
+}
+
+.cour .eye.left { left: 76px; }
+.cour .eye.right { right: 76px; }
+
+/* CHEEKS */
+.cour .cheek {
+  top: 125px;
+  width: 20px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f27e82;
+  filter: blur(1px);
+  opacity: .8;
+  z-index: 8;
+}
+
+.cour .cheek.left { left: 59px; }
+.cour .cheek.right { right: 59px; }
+
+/* NOSE + SMILE */
+.cour .nose {
+  top: 119px;
+  left: 101px;
+  width: 9px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e98975;
+  z-index: 8;
+}
+
+.cour .smile {
+  top: 133px;
+  left: 91px;
+  width: 29px;
+  height: 13px;
+  border-bottom: 3px solid #a94e4b;
+  border-radius: 50%;
+  z-index: 8;
+}
+
+/* POSTMAN HAT */
+.cour .hat {
+  top: 14px;
+  left: 39px;
+  width: 132px;
+  height: 57px;
+  background: linear-gradient(
+    145deg,
+    #a3e4f6,
+    #5babc9 55%,
+    #27617f
+  );
+  border-radius: 45% 45% 18% 18%;
+  box-shadow:
+    inset -9px -8px 12px #19465e88,
+    inset 8px 6px 10px #ffffff88,
+    0 7px 10px #0003;
+  z-index: 10;
+}
+
+.cour .hat::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  bottom: -9px;
+  width: 152px;
+  height: 17px;
+  background: linear-gradient(#70c6e3, #27617f);
+  border-radius: 50%;
+  box-shadow: 0 5px 6px #0003;
+}
+
+.cour .hat-band {
+  top: 61px;
+  left: 44px;
+  width: 122px;
+  height: 7px;
+  background: var(--yellow);
+  border-radius: 10px;
+  z-index: 11;
+}
+
+.cour .hat-badge {
+  top: 23px;
+  left: 91px;
+  width: 28px;
+  height: 27px;
+  background: #ff887e;
+  border: 3px solid #ffe2b7;
+  border-radius: 7px;
+  color: white;
+  font-size: 14px;
+  line-height: 21px;
+  text-align: center;
+  z-index: 12;
+}
+
+/* NECK */
+.cour .neck {
+  top: 153px;
+  left: 91px;
+  width: 28px;
+  height: 24px;
+  background: linear-gradient(90deg, #e8a17c, #ffd2a8);
+  z-index: 3;
+}
+
+/* SHIRT */
+.cour .shirt {
+  top: 164px;
+  left: 46px;
+  width: 120px;
+  height: 95px;
+  border-radius: 30px 30px 17px 17px;
+  background: linear-gradient(
+    130deg,
+    #a1e2f4,
+    #65b5d7 55%,
+    #286c8e
+  );
+  box-shadow:
+    inset -12px -8px 14px #164b6c66,
+    inset 8px 5px 10px #ffffff66,
+    0 7px 10px #0003;
+  z-index: 4;
+}
+
+/* COLLAR */
+.cour .collar {
+  top: 159px;
+  width: 27px;
+  height: 28px;
+  background: #fff1d5;
+  z-index: 7;
+}
+
+.cour .collar.left {
+  left: 76px;
+  clip-path: polygon(0 0, 100% 20%, 70% 100%);
+}
+
+.cour .collar.right {
+  left: 104px;
+  clip-path: polygon(0 20%, 100% 0, 30% 100%);
+}
+
+/* TIE */
+.cour .tie {
+  top: 177px;
+  left: 97px;
+  width: 17px;
+  height: 46px;
+  background: linear-gradient(90deg, #ffb2a4, #e66b6a);
+  clip-path: polygon(25% 0, 75% 0, 100% 80%, 50% 100%, 0 80%);
+  z-index: 8;
+}
+
+/* BELT */
+.cour .belt {
+  top: 247px;
+  left: 48px;
+  width: 116px;
+  height: 12px;
+  background: #603b2c;
+  border-radius: 4px;
+  z-index: 8;
+}
+
+.cour .belt::after {
+  content: "";
+  position: absolute;
+  left: 48px;
+  top: -2px;
+  width: 18px;
+  height: 12px;
+  border: 3px solid #ffca55;
+  border-radius: 4px;
+}
+
+/* SHORTS */
+.cour .shorts {
+  top: 248px;
+  left: 53px;
+  width: 106px;
+  height: 34px;
+  background: linear-gradient(
+    90deg,
+    #28617f,
+    #4a91ad,
+    #194b69
+  );
+  border-radius: 0 0 12px 12px;
+  box-shadow: inset 0 -6px 8px #143c56;
+  z-index: 5;
+}
+
+/* LEGS */
+.cour .leg {
+  top: 274px;
+  width: 29px;
+  height: 24px;
+  background: linear-gradient(90deg, #d99073, #ffd0a6);
+  border-radius: 8px;
+  z-index: 3;
+}
+
+.cour .leg.left { left: 69px; }
+.cour .leg.right { right: 69px; }
+
+/* SHOES */
+.cour .shoe {
+  top: 290px;
+  width: 43px;
+  height: 19px;
+  background: linear-gradient(#9a6749, #4e2c20);
+  border-radius: 12px 12px 6px 6px;
+  box-shadow: inset 0 4px 5px #ffffff55, 0 4px 5px #0003;
+  z-index: 4;
+}
+
+.cour .shoe.left { left: 60px; }
+.cour .shoe.right { right: 60px; }
+
+/* MAIL BAG */
+.cour .bag {
+  top: 187px;
+  left: 135px;
+  width: 51px;
+  height: 68px;
+  background: linear-gradient(
+    130deg,
+    #ffdb78,
+    #f5a52e 65%,
+    #bd6d1c
+  );
+  border-radius: 9px 9px 13px 13px;
+  box-shadow:
+    inset -8px -6px 9px #a45b1888,
+    inset 5px 4px 8px #fff5b3,
+    4px 7px 8px #0003;
+  z-index: 9;
+}
+
+.cour .bag::after {
+  content: "✉";
+  position: absolute;
+  top: 17px;
+  left: 12px;
+  color: #fff7df;
+  font-size: 24px;
+}
+
+/* BAG STRAP */
+.cour .strap {
+  top: 166px;
+  left: 131px;
+  width: 9px;
+  height: 92px;
+  background: linear-gradient(90deg, #d18b2d, #ffe18b);
+  border-radius: 10px;
+  transform: rotate(-15deg);
+  z-index: 10;
+}
+
+/* ARMS */
+.cour .arm {
+  top: 180px;
+  width: 25px;
+  height: 69px;
+  background: linear-gradient(
+    90deg,
+    #28617f,
+    #86d5ed,
+    #27617f
+  );
+  border-radius: 15px;
+  z-index: 3;
+  transform-origin: top center;
+}
+
+.cour .arm.left {
+  left: 32px;
+  transform: rotate(17deg);
+}
+
+.cour .arm.right {
+  right: 29px;
+  transform: rotate(-25deg);
+}
+
+/* HANDS */
+.cour .hand {
+  width: 27px;
+  height: 27px;
+  bottom: -12px;
+  left: -1px;
+  background: linear-gradient(135deg, #ffe0bd, #e99c7c);
+  border-radius: 45%;
+  box-shadow: inset -4px -4px 6px #bb755c66;
+}
+
+/* LETTER */
+.cour .letter-prop {
+  top: 213px;
+  right: -38px;
+  width: 45px;
+  height: 33px;
+  background: linear-gradient(135deg, #fffefa, #ffe9dc);
+  border: 3px solid #f49a9a;
+  border-radius: 4px;
+  box-shadow: 0 5px 8px #0003;
+  z-index: 15;
+  transform: rotate(-12deg);
+  transition: .6s;
+}
+
+.cour .letter-prop::after {
+  content: "♥";
+  position: absolute;
+  left: 12px;
+  top: 2px;
+  color: #f45b9a;
+  font-size: 17px;
+}
+
+/* WALKING ANIMATION */
+@keyframes postalWalk {
+  from {
+    opacity: 0;
+    transform: translateX(-180px) rotateY(25deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+@keyframes postalIdle {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -5px; }
+}
+
+/* HANDING OVER THE LETTER */
+#post.give .arm.right {
+  animation: handReach .8s ease-in-out forwards;
+}
+
+#post.give .letter-prop {
+  animation: letterDeliver 1s ease-in-out forwards;
+}
+
+@keyframes handReach {
+  0% { transform: rotate(-25deg); }
+  50% { transform: rotate(-85deg) translateY(-5px); }
+  100% { transform: rotate(-65deg) translateY(-10px); }
+}
+
+@keyframes letterDeliver {
+  0% { transform: rotate(-12deg) translate(0, 0); }
+  60% { transform: rotate(5deg) translate(-35px, 5px) scale(1.1); }
+  100% { transform: rotate(5deg) translate(-45px, 8px); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .cour {
+    transform: scale(.9);
+    transform-origin: center top;
+    margin-bottom: -15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cour,
+  .cour * {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
 /* letter */
 .card{position:relative;width:min(92vw,520px);box-sizing:border-box;background:#fffbf0;border-radius:22px;padding:34px 24px 28px;box-shadow:0 14px 30px rgba(60,40,120,.25);text-align:left;transform-origin:top;animation:unf 1.1s ease-out}
 @keyframes unf{from{transform:scaleY(.06);opacity:0}}
@@ -121,7 +590,61 @@ h2.t{font-size:1.7rem;color:var(--pu)}
 <section class="s" id="post">
 <div class="shop"><b>KANTOR POS</b><i></i></div>
 <div class="bub">Permisi! Ada surat buat kamu!</div>
-<div class="cour"><div class="cap"></div><div class="hd"></div><div class="bd"></div><div class="arm"><span>✉️</span></div></div>
+
+<div class="cour">
+
+  <!-- หมวก -->
+  <div class="hat"></div>
+  <div class="hat-band"></div>
+  <div class="hat-badge">✉</div>
+
+  <!-- ผมและใบหน้า -->
+  <div class="hair"></div>
+  <div class="ear left"></div>
+  <div class="ear right"></div>
+  <div class="head"></div>
+
+  <!-- ใบหน้า -->
+  <div class="eye left"></div>
+  <div class="eye right"></div>
+  <div class="cheek left"></div>
+  <div class="cheek right"></div>
+  <div class="nose"></div>
+  <div class="smile"></div>
+
+  <!-- คอและเสื้อ -->
+  <div class="neck"></div>
+  <div class="collar left"></div>
+  <div class="collar right"></div>
+  <div class="shirt"></div>
+  <div class="tie"></div>
+
+  <!-- กระเป๋า -->
+  <div class="strap"></div>
+  <div class="bag"></div>
+
+  <!-- กางเกงและขา -->
+  <div class="shorts"></div>
+  <div class="belt"></div>
+  <div class="leg left"></div>
+  <div class="leg right"></div>
+  <div class="shoe left"></div>
+  <div class="shoe right"></div>
+
+  <!-- แขนและมือ -->
+  <div class="arm left">
+    <div class="hand"></div>
+  </div>
+
+  <div class="arm right">
+    <div class="hand"></div>
+  </div>
+
+  <!-- จดหมาย -->
+  <div class="letter-prop"></div>
+
+</div>
+
 <button class="btn" id="take">TERIMA SURATNYA</button></section>
 
 <section class="s" id="env">
