@@ -49,22 +49,374 @@ h2.t{font-size:1.7rem;color:var(--pu)}
 .hm{animation:pu 1.2s infinite alternate;transform-box:fill-box;transform-origin:center}
 @keyframes pu{to{transform:scale(1.35)}}
 /* post */
-.shop{width:230px;height:120px;background:#fff;border-radius:10px;position:relative;box-shadow:0 8px 12px rgba(0,0,0,.15)}
-.shop b{position:absolute;top:-24px;left:-10px;right:-10px;height:34px;background:var(--pk);border-radius:10px;color:#fff;font:700 1rem/34px Fredoka}
-.shop i{position:absolute;bottom:0;left:90px;width:50px;height:70px;background:var(--pu);border-radius:25px 25px 0 0}
-.bub{background:#fff;border-radius:18px;padding:12px 18px;font:700 1.05rem Fredoka;margin:14px 0 6px;box-shadow:0 5px 0 #cdbbff}
-.cour{position:relative;width:120px;height:190px;margin-bottom:10px;animation:bn 2s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-8px)}}.cour::after{content:"";position:absolute;bottom:-6px;left:8px;width:104px;height:16px;background:rgba(0,0,0,.22);border-radius:50%;filter:blur(4px);z-index:-1}
-.cour *{position:absolute}
-.cap{width:70px;height:24px;background:radial-gradient(circle at 30% 25%,#b79cf8,#7650D8 55%,#4b2fa0);border-radius:34px 34px 6px 6px;top:0;left:25px;box-shadow:inset -6px -6px 10px rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.2);z-index:2}
-.hd{width:62px;height:58px;background:radial-gradient(circle at 22% 64%,#ff9db8 0 9%,transparent 10%),radial-gradient(circle at 78% 64%,#ff9db8 0 9%,transparent 10%),radial-gradient(circle at 35% 28%,#ffeedd,#ffd0a6 55%,#e0a272);border-radius:50%;top:16px;left:29px;box-shadow:inset -8px -8px 14px rgba(150,80,30,.3),0 6px 8px rgba(0,0,0,.2);z-index:1}
-.hd::before{content:"";left:16px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--ink);box-shadow:24px 0 var(--ink)}
-.hd::after{content:"";left:22px;top:36px;width:18px;height:9px;border-bottom:3px solid #c13774;border-radius:0 0 20px 20px}
-.bd{width:84px;height:80px;background:radial-gradient(circle at 30% 20%,#ffd0a0,#FFA65C 50%,#d9782a);border-radius:30px 30px 14px 14px;top:68px;left:18px;box-shadow:inset -8px -8px 14px rgba(120,50,0,.3),0 6px 8px rgba(0,0,0,.2)}.bd::after{content:"";position:absolute;left:12px;top:74px;width:22px;height:32px;background:linear-gradient(90deg,#6a46c8,#4b2fa0);border-radius:0 0 10px 10px;box-shadow:38px 0 #4b2fa0;z-index:-1}.bd::before{content:"";position:absolute;left:30px;top:0;width:24px;height:12px;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 3px 4px rgba(0,0,0,.2)}
-.arm{top:82px;left:84px;width:44px;height:16px;background:linear-gradient(#ffc58f,#FFA65C 50%,#d9782a);border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,.2);transform-origin:left;animation:wv 1.6s ease-in-out infinite}
-@keyframes wv{50%{transform:rotate(-14deg)}}
-.arm span{right:-24px;top:-16px;font-size:34px}
-.give .arm span{animation:toU 1.2s forwards}
-@keyframes toU{to{transform:translate(-60px,140px) scale(4);opacity:0}}
+
+/* ==========================
+   3D POST OFFICE SCENE
+========================== */
+
+.post-scene {
+  position: relative;
+  width: 100%;
+  max-width: 650px;
+  min-height: 650px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 28px;
+  isolation: isolate;
+  background: linear-gradient(
+    180deg,
+    #a9e5f5 0%,
+    #d9f5fc 65%,
+    #fff0d9 100%
+  );
+}
+
+/* Sky */
+
+.post-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.post-sun {
+  position: absolute;
+  top: 65px;
+  right: 55px;
+  font-size: 65px;
+  color: #ffe58a;
+  filter: drop-shadow(0 0 18px #ffe58a);
+  animation: sunGlow 3s infinite alternate;
+}
+
+@keyframes sunGlow {
+  to {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 30px #ffe58a);
+  }
+}
+
+.post-cloud {
+  position: absolute;
+  color: white;
+  font-size: 65px;
+  opacity: .9;
+  animation: cloudFloat 5s ease-in-out infinite alternate;
+}
+
+.cloud-a {
+  top: 100px;
+  left: 20px;
+}
+
+.cloud-b {
+  top: 180px;
+  right: 25px;
+  animation-delay: 1s;
+}
+
+@keyframes cloudFloat {
+  to {
+    transform: translateX(18px) translateY(-8px);
+  }
+}
+
+/* Post office building */
+
+.post-building {
+  position: absolute;
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 82%;
+  height: 230px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(
+    135deg,
+    #fffdf5,
+    #f5dcb9
+  );
+  box-shadow:
+    inset -15px 0 20px #d9b98e,
+    0 12px 25px #6c8c9b35;
+}
+
+.post-roof {
+  position: absolute;
+  top: -25px;
+  left: -12px;
+  right: -12px;
+  height: 35px;
+  border-radius: 15px 15px 5px 5px;
+  background: linear-gradient(
+    180deg,
+    #f45b9a,
+    #d83f80
+  );
+  box-shadow: 0 7px 0 #b93470;
+}
+
+.post-sign {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 22px;
+  white-space: nowrap;
+  border-radius: 20px;
+  background: #7650d8;
+  color: white;
+  font: 700 1rem Fredoka, sans-serif;
+  box-shadow: 0 4px 0 #4b2fa0;
+}
+
+.post-window {
+  position: absolute;
+  bottom: 0;
+  left: 13%;
+  width: 35%;
+  height: 110px;
+  background: linear-gradient(
+    135deg,
+    #b8eefa,
+    #78c5e5
+  );
+  border: 8px solid white;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  display: grid;
+  place-items: center;
+  font-size: 35px;
+  color: #7650d8;
+}
+
+.post-door {
+  position: absolute;
+  bottom: 0;
+  right: 13%;
+  width: 25%;
+  height: 135px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(
+    90deg,
+    #7650d8,
+    #9b7ce7
+  );
+  border: 6px solid #fff;
+  border-bottom: 0;
+}
+
+/* Ground */
+
+.post-ground {
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  width: 100%;
+  height: 110px;
+  background: linear-gradient(
+    180deg,
+    #ffe9cf,
+    #f8d4a8
+  );
+}
+
+/* ==========================
+   3D CHIBI MAILMAN
+========================== */
+
+.mailman {
+  position: absolute;
+  z-index: 3;
+  width: min(290px, 65%);
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation:
+    mailmanEnter 1.5s cubic-bezier(.2,.8,.2,1) both,
+    mailmanIdle 3s 1.5s ease-in-out infinite;
+}
+
+.mailman img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 15px 12px #493c5635);
+}
+
+@keyframes mailmanEnter {
+  from {
+    transform: translateX(130vw);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+
+@keyframes mailmanIdle {
+  0%, 100% {
+    margin-bottom: 0;
+  }
+  50% {
+    margin-bottom: 8px;
+  }
+}
+
+/* ==========================
+   ENVELOPE HANDOVER
+========================== */
+
+.delivery-letter {
+  position: absolute;
+  z-index: 4;
+  width: 75px;
+  height: 52px;
+  left: calc(50% - 115px);
+  bottom: 285px;
+  opacity: 0;
+  transform: scale(.5) rotate(-15deg);
+  border-radius: 7px;
+  background: linear-gradient(
+    145deg,
+    #fffdf5,
+    #e5f5ff
+  );
+  border: 2px solid white;
+  box-shadow: 0 7px 15px #51447740;
+}
+
+.delivery-letter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #b8eefa;
+  clip-path: polygon(
+    0 0,
+    50% 60%,
+    100% 0
+  );
+  border-radius: 5px;
+}
+
+.letter-heart {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -40%);
+  color: #f45b9a;
+  font-size: 18px;
+}
+
+#post.give .delivery-letter {
+  animation: deliverLetter 1.2s ease-in-out forwards;
+}
+
+@keyframes deliverLetter {
+  0% {
+    opacity: 0;
+    transform: scale(.5) rotate(-15deg);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15) rotate(5deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(65px, 30px) scale(1.1) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(130px, 65px) scale(.8);
+  }
+}
+
+/* ==========================
+   MESSAGE
+========================== */
+
+.post-message {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 15px;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  padding: 17px;
+  border-radius: 24px;
+  background: #ffffffed;
+  box-shadow: 0 8px 25px #7650d830;
+  text-align: center;
+}
+
+.speech-bubble {
+  color: #7650d8;
+  font: 700 1.15rem Fredoka, sans-serif;
+}
+
+.speech-bubble span {
+  color: #f45b9a;
+}
+
+.post-translation {
+  margin: 6px auto;
+  font-size: .85rem;
+  color: #8a7c9e;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .post-scene {
+    min-height: 590px;
+    border-radius: 20px;
+  }
+
+  .post-building {
+    width: 90%;
+    height: 190px;
+    bottom: 100px;
+  }
+
+  .mailman {
+    width: min(250px, 68%);
+    bottom: 100px;
+  }
+
+  .delivery-letter {
+    bottom: 280px;
+    left: calc(50% - 95px);
+    width: 65px;
+    height: 45px;
+  }
+
+  .post-message {
+    bottom: 12px;
+    padding: 13px;
+  }
+
+  .speech-bubble {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mailman,
+  .mailman img,
+  .post-cloud,
+  .post-sun {
+    animation: none !important;
+  }
+
+  .mailman {
+    transform: translateX(-50%);
+    opacity: 1;
+  }
+}
+
 /* envelope */
 .ev{position:relative;width:270px;height:176px;perspective:900px;margin:40px 0 20px;animation:fl 5s ease-in-out infinite}
 .ev>*{position:absolute}
@@ -118,11 +470,59 @@ h2.t{font-size:1.7rem;color:var(--pu)}
 <text x="70" y="165" font-size="10" fill="#7650D8" stroke="#fff" stroke-width="2.5" paint-order="stroke" text-anchor="middle" font-weight="700">Nakhon Pathom</text><text x="262" y="392" font-size="10" fill="#7650D8" stroke="#fff" stroke-width="2.5" paint-order="stroke" text-anchor="end" font-weight="700">Surabaya</text>
 <text id="pl" font-size="26" text-anchor="middle" dominant-baseline="middle">✈️</text></svg></div></div></section>
 
+
 <section class="s" id="post">
-<div class="shop"><b>KANTOR POS</b><i></i></div>
-<div class="bub">Permisi! Ada surat buat kamu!</div>
-<div class="cour"><div class="cap"></div><div class="hd"></div><div class="bd"></div><div class="arm"><span>✉️</span></div></div>
-<button class="btn" id="take">TERIMA SURATNYA</button></section>
+  <div class="post-scene">
+
+    <!-- Background -->
+    <div class="post-sky">
+      <span class="post-cloud cloud-a">☁</span>
+      <span class="post-cloud cloud-b">☁</span>
+      <span class="post-sun">☀</span>
+    </div>
+
+    <!-- Post office -->
+    <div class="post-building">
+      <div class="post-roof"></div>
+      <div class="post-sign">KANTOR POS</div>
+      <div class="post-window">
+        <span>✉</span>
+      </div>
+      <div class="post-door"></div>
+    </div>
+
+    <!-- Ground -->
+    <div class="post-ground"></div>
+
+    <!-- Mailman character -->
+    <div class="mailman">
+      <img
+        src="images/postman.png"
+        alt="3D Chibi postal delivery man"
+      />
+    </div>
+
+    <!-- Floating envelope -->
+    <div class="delivery-letter">
+      <div class="letter-heart">♥</div>
+    </div>
+
+    <!-- Speech bubble -->
+    <div class="post-message">
+      <div class="speech-bubble">
+        <span>Permisi!</span>
+        Ada surat buat kamu!
+      </div>
+      </p>
+
+      <button class="btn" id="take">
+        TERIMA SURATNYA 💌
+      </button>
+    </div>
+
+  </div>
+</section>
+
 
 <section class="s" id="env">
 <div class="ev" id="ev"><div class="eb"></div><div class="pp"></div><div class="ef"></div><div class="fp"></div><div class="sl">♥</div><div class="lb">Untuk: Sayang, Fais</div></div>
