@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Selamat Ulang Tahun, Fais!</title>
+<meta name="claude:search" content="Situs ulang tahun interaktif berwarna biru pastel untuk Fais, berisi kue dengan lilin dan permintaan, perayaan konfeti, perjalanan surat animasi dari Thailand ke Surabaya, dan surat ulang tahun. Mirip kartu ucapan digital 3D yang ceria.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Nunito:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#B8EEFA;--pu:#7650D8;--pk:#F45B9A;--ye:#FFE58A;--or:#FFA65C;--ink:#3b2a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#8fd9ee}}
+:root[data-theme=dark]{--sky:#8fd9ee}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--sky);font-family:Nunito,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;font:700 1.1rem Fredoka,sans-serif;color:var(--pu)}
+nav button{font:700 .9rem Fredoka;background:#fff;color:var(--pu);border:0;border-radius:99px;padding:8px 16px;box-shadow:0 3px 0 #cdbbff}
+.s{position:fixed;inset:0;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:76px 18px 28px;overflow-y:auto}
+.s>:first-child{margin-top:auto}.s>:last-child{margin-bottom:auto}
+.s.on{display:flex;animation:fi .8s}
+@keyframes fi{from{opacity:0;transform:scale(.97)}}
+#fl{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;animation:fl 6s ease-in-out infinite;text-shadow:0 6px 8px rgba(118,80,216,.3)}
+@keyframes fl{50%{transform:translateY(-22px) rotate(14deg)}}
+h1,h2{font-family:Fredoka,sans-serif;margin:0}
+.big{font-size:clamp(2.9rem,16vw,6rem);line-height:.95;color:#fff;font-weight:700;text-shadow:0 1px 0 #d6c8ff,0 2px 0 #c4b0fb,0 3px 0 #b39af0,0 4px 0 #a287e6,0 5px 0 #9174dd,0 6px 0 var(--pu),0 14px 16px rgba(118,80,216,.4)}
+.rib{background:var(--pk);color:#fff;font:700 1.6rem Fredoka;padding:6px 34px;margin:16px 0;border-radius:8px;box-shadow:0 5px 0 #c13774;transform:rotate(-2deg)}
+p{max-width:340px;line-height:1.5}
+.btn{margin-top:14px;padding:15px 32px;border:0;border-radius:99px;background:var(--pk);color:#fff;font:700 1.1rem Fredoka;box-shadow:0 6px 0 #c13774,0 12px 18px rgba(244,91,154,.4);cursor:pointer}
+.btn.pu{background:var(--pu);box-shadow:0 6px 0 #4b2fa0,0 12px 18px rgba(118,80,216,.35)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 #c13774}
+.btn:disabled{opacity:.45}
+h2.t{font-size:1.7rem;color:var(--pu)}
+/* cake */
+.cake{position:relative;width:230px;margin:46px auto 10px}
+.cd{width:32px;height:50px;background:linear-gradient(#fff,#ffd1e6);border-radius:8px;font:700 28px/50px Fredoka;color:var(--pk);position:relative;box-shadow:0 4px 6px rgba(0,0,0,.15)}
+.cds{display:flex;gap:10px;justify-content:center;margin-bottom:-2px}
+.fl{position:absolute;left:9px;top:-26px;width:14px;height:24px;background:radial-gradient(#fff,var(--ye) 40%,var(--or));border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:fk .3s infinite alternate;transition:.6s}
+@keyframes fk{to{transform:scale(1.12,.92) rotate(4deg)}}
+.out .fl{opacity:0;transform:translateY(-14px) scale(0)}
+.L{position:relative;margin:0 auto;border-radius:14px;box-shadow:inset 0 -9px rgba(0,0,0,.12),0 6px 8px rgba(0,0,0,.12)}
+.L::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#fff;border-radius:14px 14px 10px 10px}
+.l1{width:110px;height:46px;background:var(--pk)}.l2{width:162px;height:52px;background:var(--ye)}.l3{width:214px;height:60px;background:var(--pu)}
+.pl{width:250px;height:14px;background:#fff;border-radius:99px;margin:0 -10px;box-shadow:0 8px 10px rgba(0,0,0,.15)}
+#wst{position:absolute;left:50%;top:0;font-size:44px;color:var(--ye);opacity:0;text-shadow:0 0 14px #fff,0 0 28px var(--ye)}
+#wst.go{animation:up 2.2s ease-in forwards}
+@keyframes up{from{opacity:1;transform:translate(-50%,0) scale(1)}to{opacity:0;transform:translate(-50%,-70vh) scale(.3) rotate(240deg)}}
+#cf{position:fixed;inset:0;z-index:5;pointer-events:none}
+/* map */
+.mapbox{width:min(88vw,calc(62vh*5/7));aspect-ratio:5/7;border-radius:26px;overflow:hidden;background:#4aa6ea;border:4px solid #fff;box-shadow:0 10px 0 #6cc3dd,0 18px 24px rgba(0,0,0,.2);margin-top:12px}
+#mw{width:100%;height:100%}
+.hm{animation:pu 1.2s infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes pu{to{transform:scale(1.35)}}
+/* post */
+.shop{width:230px;height:120px;background:#fff;border-radius:10px;position:relative;box-shadow:0 8px 12px rgba(0,0,0,.15)}
+.shop b{position:absolute;top:-24px;left:-10px;right:-10px;height:34px;background:var(--pk);border-radius:10px;color:#fff;font:700 1rem/34px Fredoka}
+.shop i{position:absolute;bottom:0;left:90px;width:50px;height:70px;background:var(--pu);border-radius:25px 25px 0 0}
+.bub{background:#fff;border-radius:18px;padding:12px 18px;font:700 1.05rem Fredoka;margin:14px 0 6px;box-shadow:0 5px 0 #cdbbff}
+.cour{position:relative;width:120px;height:190px;margin-bottom:10px;animation:bn 2s ease-in-out infinite}@keyframes bn{50%{transform:translateY(-8px)}}.cour::after{content:"";position:absolute;bottom:-6px;left:8px;width:104px;height:16px;background:rgba(0,0,0,.22);border-radius:50%;filter:blur(4px);z-index:-1}
+.cour *{position:absolute}
+.cap{width:70px;height:24px;background:radial-gradient(circle at 30% 25%,#b79cf8,#7650D8 55%,#4b2fa0);border-radius:34px 34px 6px 6px;top:0;left:25px;box-shadow:inset -6px -6px 10px rgba(0,0,0,.25),0 4px 6px rgba(0,0,0,.2);z-index:2}
+.hd{width:62px;height:58px;background:radial-gradient(circle at 22% 64%,#ff9db8 0 9%,transparent 10%),radial-gradient(circle at 78% 64%,#ff9db8 0 9%,transparent 10%),radial-gradient(circle at 35% 28%,#ffeedd,#ffd0a6 55%,#e0a272);border-radius:50%;top:16px;left:29px;box-shadow:inset -8px -8px 14px rgba(150,80,30,.3),0 6px 8px rgba(0,0,0,.2);z-index:1}
+.hd::before{content:"";left:16px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--ink);box-shadow:24px 0 var(--ink)}
+.hd::after{content:"";left:22px;top:36px;width:18px;height:9px;border-bottom:3px solid #c13774;border-radius:0 0 20px 20px}
+.bd{width:84px;height:80px;background:radial-gradient(circle at 30% 20%,#ffd0a0,#FFA65C 50%,#d9782a);border-radius:30px 30px 14px 14px;top:68px;left:18px;box-shadow:inset -8px -8px 14px rgba(120,50,0,.3),0 6px 8px rgba(0,0,0,.2)}.bd::after{content:"";position:absolute;left:12px;top:74px;width:22px;height:32px;background:linear-gradient(90deg,#6a46c8,#4b2fa0);border-radius:0 0 10px 10px;box-shadow:38px 0 #4b2fa0;z-index:-1}.bd::before{content:"";position:absolute;left:30px;top:0;width:24px;height:12px;background:#fff;border-radius:0 0 14px 14px;box-shadow:0 3px 4px rgba(0,0,0,.2)}
+.arm{top:82px;left:84px;width:44px;height:16px;background:linear-gradient(#ffc58f,#FFA65C 50%,#d9782a);border-radius:10px;box-shadow:0 4px 6px rgba(0,0,0,.2);transform-origin:left;animation:wv 1.6s ease-in-out infinite}
+@keyframes wv{50%{transform:rotate(-14deg)}}
+.arm span{right:-24px;top:-16px;font-size:34px}
+.give .arm span{animation:toU 1.2s forwards}
+@keyframes toU{to{transform:translate(-60px,140px) scale(4);opacity:0}}
+/* envelope */
+.ev{position:relative;width:270px;height:176px;perspective:900px;margin:40px 0 20px;animation:fl 5s ease-in-out infinite}
+.ev>*{position:absolute}
+.eb{inset:0;background:#8cc9ee;border-radius:8px;z-index:1;box-shadow:0 18px 24px rgba(60,100,160,.3)}
+.pp{left:6%;width:88%;top:8%;height:84%;background:#fffbf0;z-index:2;border-radius:6px;transition:transform 1s 1s}
+.ef{inset:0;background:#a8def7;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);border-radius:8px;z-index:3}
+.fp{left:0;right:0;top:0;height:60%;background:#7fbfe8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .9s;z-index:4}
+.sl{left:50%;top:56%;width:44px;height:44px;margin:-22px;border-radius:50%;background:var(--pk);color:#fff;font-size:24px;line-height:44px;z-index:5;box-shadow:0 4px 0 #c13774;transition:.5s}
+.lb{bottom:10px;left:0;right:0;z-index:5;font:700 .85rem Fredoka;color:var(--pu)}
+.open .fp{transform:rotateX(180deg);z-index:1}.open .sl{opacity:0;transform:scale(2)}.open .pp{transform:translateY(-62%)}
+/* letter */
+.card{position:relative;width:min(92vw,520px);box-sizing:border-box;background:#fffbf0;border-radius:22px;padding:34px 24px 28px;box-shadow:0 14px 30px rgba(60,40,120,.25);text-align:left;transform-origin:top;animation:unf 1.1s ease-out}
+@keyframes unf{from{transform:scaleY(.06);opacity:0}}
+.card>*{position:relative;z-index:1}
+.card h2{font:600 2.3rem/1.15 Caveat,cursive;color:var(--pk);text-align:center;margin-bottom:18px}
+.card p{max-width:none;font-size:1.05rem;line-height:1.75;margin:0 0 1.1em;color:#4a3a6a}
+.card .d{position:absolute;z-index:0;opacity:.3;pointer-events:none}
+.sig{font:600 1.7rem Caveat,cursive;color:var(--pu);text-align:right}
+.ht{text-align:center;font-size:2rem;color:var(--pk);animation:hb 1.2s infinite}
+@keyframes hb{50%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style></head><body>
+<div id="fl"></div>
+<nav><span>🎂 Fais</span><button id="bs" hidden>Baca Surat</button></nav>
+
+<section class="s on" id="hero">
+<h1 class="big">HAPPY<br>BIRTHDAY</h1><div class="rib">FAIS</div>
+<p>Hari ini spesial banget, dan website kecil ini dibuat khusus buat kamu, Sayang. Ada beberapa kejutan yang udah disiapin. Siap?</p>
+<button class="btn" data-go="cake">AYO RAYAKAN!</button></section>
+
+<section class="s" id="cake">
+<h2 class="t" id="ct">Buat permintaan dulu, Sayang.</h2>
+<div class="cake" id="ck"><span id="wst">★</span>
+<div class="cds"><div class="cd"><i class="fl"></i>1</div><div class="cd"><i class="fl"></i>9</div></div>
+<div class="L l1"></div><div class="L l2"></div><div class="L l3"></div><div class="pl"></div></div>
+<button class="btn pu" id="wish">Aku Sudah Berdoa</button>
+<button class="btn" id="blow" disabled>TIUP LILIN</button></section>
+
+<section class="s" id="celeb">
+<h1 class="big" style="font-size:clamp(2.2rem,12vw,4.5rem)">SELAMAT ULANG TAHUN,</h1><div class="rib">FAIS!</div>
+<p>Selamat bertambah usia yang ke-19, Sayang! 🎉</p>
+<button class="btn pu" id="again">Ledakkan Lagi!</button>
+<button class="btn" data-go="map">Lanjut ke Surat 💌</button></section>
+
+<section class="s" id="map">
+<h2 class="t">A Letter From Thailand to You 💌✈️</h2>
+<div class="mapbox"><div id="mw"><svg viewBox="0 0 300 420" width="100%" height="100%"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bd9f6"/><stop offset=".5" stop-color="#5db4ee"/><stop offset="1" stop-color="#3d93dc"/></linearGradient></defs><rect width="300" height="420" fill="url(#sea)"/>
+<g transform="scale(.253) translate(0 -450)"><g fill="#e7f3b6" stroke="#bfeafc" stroke-width="26" stroke-linejoin="round" paint-order="stroke"><path d="M0 520L560 520L700 640L820 780L710 900L770 1000L690 1110L620 1235L550 1215L470 1150L340 1060L290 1110L260 1230L330 1340L420 1430L490 1500L480 1590L380 1500L300 1420L250 1300L225 1180L215 1000L180 880L120 860L60 830L0 700Z"/><path d="M90 1390L200 1480L330 1620L470 1760L560 1880L500 1900L380 1800L250 1680L150 1560L80 1450Z"/><path d="M760 1600Q900 1560 1100 1580L1185 1500L1185 1800L1050 1880Q900 1900 800 1800Q740 1700 760 1600Z"/><path d="M570 1990L800 2000L1000 2020L1185 2050L1185 2110L1000 2090L780 2060L600 2030Z"/><path d="M730 750Q800 700 830 740Q810 800 760 800Z"/></g><path d="M0 1670L1185 1670" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-dasharray="14 10"/><path d="M380 800L520 760L580 900L500 980L400 930Z" fill="#d5e8a0" opacity=".7"/><g font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#8a5a9a" text-anchor="middle" letter-spacing="3"><text x="390" y="918">THAILAND</text><text x="445" y="735">LAOS</text><text x="715" y="1032">VIETNAM</text><text x="400" y="1455">MALAYSIA</text><text x="495" y="1618">SINGAPORE</text></g><g font-family="Nunito,sans-serif" font-weight="700" font-size="36" fill="#2d2a40"><text x="350" y="995">Bangkok</text><text x="400" y="1515">Kuala Lumpur</text><text x="660" y="1955">Jakarta</text><text x="250" y="1515">Medan</text></g></g>
+<path id="rt" d="M76 140Q250 185 276 405" fill="none" stroke="none"/><g id="dots"></g>
+<text class="hm" x="76" y="146" font-size="24" fill="#F45B9A" stroke="#fff" stroke-width="1.5" text-anchor="middle">♥</text><text class="hm" x="276" y="411" font-size="24" fill="#F45B9A" stroke="#fff" stroke-width="1.5" text-anchor="middle">♥</text>
+<text x="70" y="165" font-size="10" fill="#7650D8" stroke="#fff" stroke-width="2.5" paint-order="stroke" text-anchor="middle" font-weight="700">Nakhon Pathom</text><text x="262" y="392" font-size="10" fill="#7650D8" stroke="#fff" stroke-width="2.5" paint-order="stroke" text-anchor="end" font-weight="700">Surabaya</text>
+<text id="pl" font-size="26" text-anchor="middle" dominant-baseline="middle">✈️</text></svg></div></div></section>
+
+<section class="s" id="post">
+<div class="shop"><b>KANTOR POS</b><i></i></div>
+<div class="bub">Permisi! Ada surat buat kamu!</div>
+<div class="cour"><div class="cap"></div><div class="hd"></div><div class="bd"></div><div class="arm"><span>✉️</span></div></div>
+<button class="btn" id="take">TERIMA SURATNYA</button></section>
+
+<section class="s" id="env">
+<div class="ev" id="ev"><div class="eb"></div><div class="pp"></div><div class="ef"></div><div class="fp"></div><div class="sl">♥</div><div class="lb">Untuk: Sayang, Fais</div></div>
+<h2 class="t" id="et" style="font-size:1.3rem">Ada sesuatu yang ingin aku sampaikan…</h2>
+<button class="btn" id="opn">BUKA SURATNYA</button></section>
+
+<section class="s" id="letter"><div class="card" id="card"><span class="d" style="top:10px;left:12px;color:#F45B9A">♥</span><span class="d" style="top:14px;right:16px;color:#FFA65C">★</span><span class="d" style="bottom:70px;left:10px;color:#7650D8">★</span><span class="d" style="bottom:90px;right:12px;color:#F45B9A">♥</span></div>
+<button class="btn pu" data-go="map">Lihat Perjalanan Lagi</button></section>
+<canvas id="cf"></canvas>
+<script>
+const $=s=>document.querySelector(s),LT=["Selamat ulang tahun, Sayanggg! ❤️","Hari ini hari spesial buat seseorang yang berarti banget buat aku. Aku berharap di umur kamu yang baru ini, kamu selalu sehat, bahagia, dan dikelilingi banyak hal baik.","Semoga semua mimpi dan hal-hal yang lagi kamu perjuangin bisa tercapai satu per satu yaa. Kalau suatu hari nanti kamu ngerasa capek, jangan lupa kalau kamu udah berusaha sejauh ini. Aku harap kamu selalu punya alasan buat senyum, bahkan di hari-hari yang terasa berat sekalipun.","Makasih yaa udah hadir di hidup aku. Aku seneng banget bisa kenal kamu dan jadi bagian dari perjalanan hidup kamu. Mungkin aku nggak selalu bisa kasih hal-hal yang sempurna, tapi aku akan selalu berharap yang terbaik buat kamu.","Jangan lupa bahagia yaa, jangan terlalu keras sama diri sendiri, dan tetap jadi Fais yang aku kenal.","I love you, Sayanggg. Semoga tahun ini jadi salah satu tahun terbaik dalam hidup kamu.","Once again, happy birthday, my favorite person! 🎂❤️"],
+card=$('#card');
+LT.forEach((t,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=t;card.appendChild(e)});
+card.insertAdjacentHTML('beforeend','<div class="sig">Dari Thailand, dengan cinta 💌</div><div class="ht">♥</div>');
+// floating shapes
+[['★','#FFE58A'],['♥','#F45B9A'],['●','#7650D8'],['★','#fff'],['♥','#FFA65C'],['●','#F45B9A'],['★','#7650D8'],['♥','#fff'],['●','#FFE58A'],['★','#F45B9A']].forEach((a,i)=>{const s=document.createElement('span');s.className='f';s.textContent=a[0];s.style.cssText=`color:${a[1]};left:${(i*37+8)%92}%;top:${(i*53+6)%88}%;font-size:${22+(i*9)%30}px;animation-delay:${-i*.8}s`;$('#fl').appendChild(s)});
+// music: one engine, never restarts
+let ctx,want=0,on=0;const N=[[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,2]];
+function nt(f,t,d){const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.14,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.05)}
+function loop(){let t=ctx.currentTime+.1;N.forEach(([f,b])=>{nt(f,t,b*.5);t+=b*.5});setTimeout(loop,(t-ctx.currentTime+1.5)*1000)}
+function music(){if(!want||on)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume().then(()=>{if(ctx.state==='running'&&!on){on=1;loop()}}).catch(()=>{})}catch(e){}}
+['pointerdown','touchend','click','keydown'].forEach(e=>addEventListener(e,music,{passive:true}));
+// confetti
+const cv=$('#cf'),c=cv.getContext('2d');let ps=[],run=0;
+function burst(n){cv.width=innerWidth;cv.height=innerHeight;const k=['#7650D8','#F45B9A','#FFE58A','#FFA65C','#fff'];for(let i=0;i<n;i++)ps.push({x:innerWidth/2,y:innerHeight*.6,vx:(Math.random()-.5)*15,vy:-Math.random()*17-4,s:6+Math.random()*6,c:k[i%5],r:0,vr:(Math.random()-.5)*.4});if(!run){run=1;tick()}}
+function tick(){c.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.y<cv.height+20);ps.forEach(p=>{p.vy+=.3;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;c.save();c.translate(p.x,p.y);c.rotate(p.r);c.fillStyle=p.c;c.fillRect(-p.s/2,-p.s/3,p.s,p.s/1.6);c.restore()});ps.length?requestAnimationFrame(tick):run=0}
+// flow
+function go(id){document.querySelectorAll('.s').forEach(e=>e.classList.toggle('on',e.id===id));$('#'+id).scrollTop=0;
+if(id==='cake'){want=1;music()}
+if(id==='celeb'){burst(150);setTimeout(()=>burst(100),700)}
+if(id==='map')flight();
+if(id==='env'){$('#ev').classList.remove('open');$('#opn').hidden=false;$('#et').hidden=false}}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+$('#bs').onclick=()=>go('letter');
+$('#wish').onclick=()=>{$('#wish').hidden=true;$('#wst').classList.add('go');$('#ct').textContent='Permintaanmu lagi terbang ke langit ✨';burst(40);setTimeout(()=>{$('#blow').disabled=false;$('#ct').textContent='Sekarang tiup lilinnya, Sayang!'},1600)};
+$('#blow').onclick=()=>{$('#blow').disabled=true;$('#ck').classList.add('out');$('#ct').textContent='Semoga permintaanmu terkabul, Sayang!';setTimeout(()=>go('celeb'),3200)};
+$('#again').onclick=()=>{burst(180)};
+$('#take').onclick=()=>{$('#post').classList.add('give');setTimeout(()=>{$('#post').classList.remove('give');go('env')},1300)};
+$('#opn').onclick=()=>{$('#opn').hidden=true;$('#et').hidden=true;$('#ev').classList.add('open');setTimeout(()=>{$('#bs').hidden=false;card.style.animation='none';card.offsetWidth;card.style.animation='';go('letter')},2800)};
+let fly=0;
+function flight(){if(fly)return;fly=1;const p=$('#rt'),L=p.getTotalLength(),pl=$('#pl'),dots=$('#dots'),mw=$('#mw');dots.innerHTML='';mw.style.transition='none';mw.style.transformOrigin='25% 33%';mw.style.transform='scale(1.6)';
+setTimeout(()=>{mw.style.transition='transform 2s ease,transform-origin 2s ease';mw.style.transform='scale(1)';mw.style.transformOrigin='50% 50%'},60);
+let s=null,d=0;function f(t){s=s||t;const k=Math.min((t-s)/5500,1),l=k*k*(3-2*k)*L,a=p.getPointAtLength(l),b=p.getPointAtLength(Math.min(l+1,L));
+pl.setAttribute('transform',`translate(${a.x},${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*57.3+45})`);
+while(d<l){const q=p.getPointAtLength(d);dots.insertAdjacentHTML('beforeend',`<circle cx="${q.x}" cy="${q.y}" r="2.4" fill="#F45B9A" stroke="#fff" stroke-width=".8"/>`);d+=9}
+if(k<1)requestAnimationFrame(f);else{mw.style.transition='transform 1.8s ease,transform-origin 1.8s ease';mw.style.transformOrigin='92% 96%';mw.style.transform='scale(3.2)';setTimeout(()=>{fly=0;go('post')},2000)}}
+requestAnimationFrame(f)}
+</script></body></html>
